@@ -5,10 +5,10 @@
     background-image: url("/assets/images/patte.svg")
     background-position: right var(--grid-gutter) bottom pxToRem(24)
     background-repeat: no-repeat
-    background-size: pxToRem(110) auto
+    background-size: pxToRem(90) auto
     @include media-breakpoint-up(desktop)
-        background-position: right 8% bottom pxToRem(40)
-        background-size: pxToRem(300) auto
+        background-position: right #{"max(48px, calc((100vw - 1112px) / 2))"} bottom pxToRem(28)
+        background-size: pxToRem(180) auto
 
 // Cartes pastel sur l'accueil
 .page__home .block-pages--children .pages--grid
@@ -16,19 +16,45 @@
         > li:nth-child(5n + #{$i}) > article
             background: $c
     > li > article
-        border-radius: pxToRem(28)
+        border-radius: pxToRem(24)
         box-sizing: border-box
         height: 100%
-        min-height: pxToRem(110)
+        min-height: pxToRem(84)
         overflow: hidden
-        padding: pxToRem(28)
+        padding: pxToRem(22)
         @include media-breakpoint-up(desktop)
-            min-height: pxToRem(180)
+            min-height: pxToRem(130)
 
-// Images arrondies dans les listes de projets
-.projects .media img,
-.projects .media picture
-    border-radius: pxToRem(20)
+        .media img
+            height: pxToRem(80)
+            object-fit: contain
+            width: 100%
+
+// Liste des projets : trois colonnes et vignettes de même taille
+.projects--grid
+    @include media-breakpoint-up(desktop)
+        grid-template-columns: repeat(3, 1fr)
+    .project
+        .media
+            background: $pdv-embrun
+            border-radius: pxToRem(20)
+            overflow: hidden
+            @include media-breakpoint-down(md)
+                margin-left: 0
+                margin-right: 0
+            img
+                aspect-ratio: 4 / 3
+                display: block
+                height: auto
+                object-fit: contain
+                width: 100%
+        .project-title
+            @include h3
+
+// Image des pages de projet
+.projects__page .hero figure img
+    max-height: pxToRem(280)
+    object-fit: contain
 
 // Liens du pied de page lisibles sur fond foncé
 footer#document-footer *:focus-visible
