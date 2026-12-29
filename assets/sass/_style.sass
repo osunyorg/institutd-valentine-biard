@@ -1,0 +1,35 @@
+// Patte de Val : détails propres au site
+
+// Grande patte dans le bandeau de l'accueil
+.page__home .hero
+    background-image: url("/assets/images/patte.svg")
+    background-position: right var(--grid-gutter) bottom pxToRem(24)
+    background-repeat: no-repeat
+    background-size: pxToRem(110) auto
+    @include media-breakpoint-up(desktop)
+        background-position: right 8% bottom pxToRem(40)
+        background-size: pxToRem(300) auto
+
+// Cartes pastel sur l'accueil
+.page__home .block-pages--children .pages--grid
+    @each $i, $c in (1: $pdv-large, 2: $pdv-bouee, 3: $pdv-ajonc, 4: $pdv-algue, 5: $pdv-lavande)
+        > li:nth-child(5n + #{$i}) > article
+            background: $c
+    > li > article
+        border-radius: pxToRem(28)
+        box-sizing: border-box
+        height: 100%
+        min-height: pxToRem(110)
+        overflow: hidden
+        padding: pxToRem(28)
+        @include media-breakpoint-up(desktop)
+            min-height: pxToRem(180)
+
+// Images arrondies dans les listes de projets
+.projects .media img,
+.projects .media picture
+    border-radius: pxToRem(20)
+
+// Liens du pied de page lisibles sur fond foncé
+footer#document-footer *:focus-visible
+    outline-color: #FFFFFF
