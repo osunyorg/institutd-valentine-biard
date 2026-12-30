@@ -6,8 +6,8 @@ params:
   search:
     active: true
   logo:
-    header: /assets/images/patte-de-val.svg
-    footer: /assets/images/patte-de-val-clair.svg
+    header: /assets/images/Deux%20logos/patte-de-val.svg
+    footer: /assets/images/Deux%20logos/patte-de-val-clair.svg
   home:
     head:
       title: site
